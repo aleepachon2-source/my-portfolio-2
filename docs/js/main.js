@@ -93,7 +93,13 @@
         'Produced short videos for social',
         'Designed the visual assets for planned Google Ads and Meta Ads campaigns'
       ],
-      compare: { style: 'frames', before: 'Before', after: 'After: my redesign' }, // add full: true for tall full-page captures (<slug>-before-full.jpg / -after-full.jpg)
+      compare: {
+        before: 'Old website', after: 'My redesign',
+        title: 'Website redesign',
+        note: 'Drag the handle to compare their old homepage with the site I redesigned.'
+      },
+      galleryTitle: 'Brand: promo video and service catalogue',
+      galleryLayout: 'feature', // vertical video on the left, catalogue pages on the right
       gallery: [
         ['total-space-video.mp4', 'Promotional video (54 s)', 'total-space-video.jpg'],
         ['total-space-catalogue-1.jpg', 'Service catalogue 2026: cover'],
@@ -383,7 +389,7 @@
           <figure class="ba-item ba-after"><figcaption>${esc(c.compare.after)}</figcaption>${win(c.slug + '-after.jpg', 'after')}</figure>
         </div>`
       : c.compare
-      ? `<div class="compare${c.compare.full ? ' compare--full' : ''} reveal" style="--pos:50%">
+      ? `${c.compare.title ? `<div class="gallery-head reveal"><h3>${esc(c.compare.title)}</h3>${c.compare.note ? `<p>${esc(c.compare.note)}</p>` : ''}</div>` : ''}<div class="compare${c.compare.full ? ' compare--full' : ''} reveal" style="--pos:50%">
           ${img(c.slug + (c.compare.full ? '-after-full.jpg' : '-after.jpg'), 'after')}
           ${img(c.slug + (c.compare.full ? '-before-full.jpg' : '-before.jpg'), 'before')}
           <span class="cmp-label cmp-label--l">${esc(c.compare.before)}</span>
@@ -395,7 +401,7 @@
           <img src="assets/work/${esc(c.slug)}.jpg" alt="${esc(c.name)} project visuals" loading="lazy"${c.slug === 'engel-volkers' ? ' style="object-position: top"' : ''}>
         </div>`;
     const gallery = c.gallery ? `${c.galleryTitle ? `<div class="gallery-head reveal"><h3>${esc(c.galleryTitle)}</h3>${c.galleryNote ? `<p>${esc(c.galleryNote)}</p>` : ''}</div>` : ''}
-      <div class="case-gallery${c.galleryGrid ? ' case-gallery--grid' : ''}">${c.gallery.map(mediaHTML).join('')}</div>` : '';
+      <div class="case-gallery${c.galleryGrid ? ' case-gallery--grid' : ''}${c.galleryLayout ? ' case-gallery--' + c.galleryLayout : ''}">${c.gallery.map(mediaHTML).join('')}</div>` : '';
 
     caseEl.innerHTML = `
       <div class="glow glow--pink" aria-hidden="true"></div>
