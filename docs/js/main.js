@@ -93,7 +93,7 @@
         'Produced short videos for social',
         'Designed the visual assets for planned Google Ads and Meta Ads campaigns'
       ],
-      compare: { before: 'Before', after: 'My redesign' },
+      compare: { style: 'frames', before: 'Before', after: 'After: my redesign' }, // add full: true for tall full-page captures (<slug>-before-full.jpg / -after-full.jpg)
       gallery: [
         ['total-space-video.mp4', 'Promotional video (54 s)', 'total-space-video.jpg'],
         ['total-space-catalogue-1.jpg', 'Service catalogue 2026: cover'],
@@ -127,44 +127,12 @@
       result: { metric: '600+', label: 'Retail pieces in six months (estimate)' }
     },
     {
-      slug: 'engel-volkers',
-      name: 'Engel & Völkers',
-      role: 'Social Media Marketing Intern',
-      where: 'Florida, US',
-      when: 'Jan – Jun 2023',
-      hook: 'Engagement was flat. I let the numbers decide what we posted next.',
-      problem: "The team was posting on Instagram, but the content wasn't getting a response. Posts went out, and engagement stayed flat.",
-      strategy: "Stop guessing. Read the metrics every month, keep what worked, cut what didn't, and build the next calendar around it.",
-      did: [
-        'Built the monthly Instagram content calendars',
-        'Analyzed performance every month and adjusted the plan',
-        'Supported clients alongside the marketing team'
-      ],
-      result: { metric: '+25%', label: 'Instagram engagement in about three months' }
-    },
-    {
-      slug: 'xsensa-labs',
-      name: 'xSensa Labs',
-      role: 'Content Creator & Website Coordinator',
-      where: 'Remote, Canada',
-      when: 'Sep 2022 – Dec 2023',
-      hook: "Users visited once and didn't come back. I gave them a reason to.",
-      problem: "The website and its content weren't bringing users back. People came, looked around, and left.",
-      strategy: "Fix the experience first, organize the content so it's easy to follow, then create a membership page that gives users a reason to return.",
-      did: [
-        'Fixed and improved the website',
-        'Fixed and organized the content',
-        'Created the membership page'
-      ],
-      result: { metric: '+5%', label: 'Returning-user engagement in three months' }
-    },
-    {
       slug: 'ub-safety',
       name: 'UB Safety Training',
       role: 'Designer',
       where: 'Website + print',
       when: '2026',
-      hook: 'A new website and a poster. Then the calls started coming in.',
+      hook: 'A new website, a poster and business cards. Then more people signed up, online and in person.',
       problem: 'UB Safety Training was moving its website from WordPress to Astro and needed to promote its courses.',
       strategy: 'Give the new site and the courses one clear, professional look, online and in print. I owned the design side of the project.',
       did: [
@@ -178,8 +146,58 @@
         ['ub-safety-card-back.jpg', 'Business card, back']
       ],
       result: {
-        delivered: 'More online course sales, and more calls and emails asking about the courses since the new site and poster.',
+        delivered: 'More course registrations, for both in-person and online courses, since the new site and print pieces. Some calls and emails asking about the courses came in too.',
         note: 'As reported by the owner.'
+      }
+    },
+    {
+      slug: 'engel-volkers',
+      name: 'Engel & Völkers',
+      role: 'Social Media Marketing Intern',
+      where: 'Florida, US',
+      when: 'Jan – Jun 2023',
+      hook: 'A global luxury real estate brand with a flat Instagram. Three months later, engagement was up 25%.',
+      problem: "The team was posting on Instagram, but the content wasn't getting a response. Posts went out, and engagement stayed flat.",
+      strategy: "Stop guessing. Read the metrics every month, keep what worked, cut what didn't, and build the next calendar around it.",
+      did: [
+        'Built the monthly Instagram content calendars',
+        'Analyzed performance every month and adjusted the plan',
+        'Supported clients alongside the marketing team'
+      ],
+      spotlight: { frame: 'instagram', handle: 'Engel & Völkers', sub: 'Instagram · Florida' },
+      steps: ['Post', 'Measure', 'Keep what works', 'Plan next month'],
+      stepsTitle: 'The monthly loop',
+      result: {
+        metric: '+25%', label: 'Instagram engagement in about three months',
+        delivered: 'Monthly content calendars built on data, not guesses, for one of the best-known names in luxury real estate.'
+      }
+    },
+    {
+      slug: 'xsensa-labs',
+      name: 'xSensa Labs',
+      role: 'Content Creator & Website Coordinator',
+      where: 'Remote, Canada',
+      when: 'Sep 2022 – Dec 2023',
+      hook: "People visited once and never came back. I rebuilt the experience and gave them a reason to return.",
+      problem: "The website and its content weren't bringing users back. People came, looked around, and left.",
+      strategy: "Fix the experience first, organize the content so it's easy to follow, then create a membership page that gives users a reason to return.",
+      did: [
+        'Fixed and improved the website',
+        'Fixed and organized the content',
+        'Created the membership page'
+      ],
+      spotlight: { frame: 'screen' },
+      steps: ['Fix the website', 'Organize the content', 'Launch the membership page'],
+      stepsTitle: 'How I brought users back',
+      gallery: [
+        ['xsensa-1.jpg', 'xSensa Labs website: home page'],
+        ['xsensa-4.jpg', 'Founder video and university partners'],
+        ['xsensa-2.jpg', 'Science page: the research, made visual'],
+        ['xsensa-3.jpg', "Why it works: the product's trial results, laid out simply"]
+      ],
+      result: {
+        metric: '+5%', label: 'Returning-user engagement in three months',
+        delivered: 'A cleaner website, organized content and a new membership page, over 15 months with the team.'
       }
     },
     {
@@ -320,7 +338,26 @@
 
     // Headline result (top of page): big metric, before -> after, extra stats
     let headline = '';
-    if (r.metric) {
+    if (c.spotlight && r.metric) {
+      const s = c.spotlight;
+      const pic = `<div class="img-slot sp-img"><img src="assets/work/${esc(c.slug)}.jpg" alt="${esc(c.name)} project visuals" loading="lazy"></div>`;
+      const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+      const media = s.frame === 'instagram'
+        ? `<div class="sp-ig">
+            <div class="sp-ig-head"><span class="sp-ig-av" aria-hidden="true">E&amp;V</span><span><b>${esc(s.handle)}</b><small>${esc(s.sub)}</small></span></div>
+            ${pic}
+            <div class="sp-ig-foot" aria-hidden="true">${ico('M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z')}${ico('M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z')}${ico('M21 4 3 11l7 2 2 7z')}</div>
+          </div>`
+        : `<div class="sp-screen">${pic}</div>`;
+      headline = `<div class="spotlight reveal">
+        <div class="sp-media">${media}</div>
+        <div class="sp-copy">
+          <p class="sp-num">${metricHTML(r.metric)}</p>
+          <p class="sp-label">${esc(r.label)}</p>
+          ${c.steps ? `<p class="sp-steps-title">${esc(c.stepsTitle || '')}</p><ol class="sp-steps">${c.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+        </div>
+      </div>`;
+    } else if (r.metric) {
       headline = `<div class="case-hero-metric reveal">
         <p class="case-metric">${metricHTML(r.metric)}</p>
         <div><p class="case-metric-label">${esc(r.label)}</p>
@@ -338,16 +375,23 @@
 
     // Visual: before/after slider, or a cover image
     const img = (file, label) => `<div class="img-slot cmp-img${label === 'before' ? ' cmp-before' : ''}" data-slot="assets/work/${esc(file)} · 16:10 screenshot"><img src="assets/work/${esc(file)}" alt="${esc(c.name)} ${label}" loading="lazy"></div>`;
-    const visual = c.compare
-      ? `<div class="compare reveal" style="--pos:50%">
-          ${img(c.slug + '-after.jpg', 'after')}
-          ${img(c.slug + '-before.jpg', 'before')}
+    const win = (file, label) => `<div class="ba-win"><span class="ba-bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="img-slot"><img src="assets/work/${esc(file)}" alt="${esc(c.name)} website, ${label}" loading="lazy"></div></div>`;
+    const visual = c.compare && c.compare.style === 'frames'
+      ? `<div class="ba reveal">
+          <figure class="ba-item ba-before"><figcaption>${esc(c.compare.before)}</figcaption>${win(c.slug + '-before.jpg', 'before')}</figure>
+          <span class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          <figure class="ba-item ba-after"><figcaption>${esc(c.compare.after)}</figcaption>${win(c.slug + '-after.jpg', 'after')}</figure>
+        </div>`
+      : c.compare
+      ? `<div class="compare${c.compare.full ? ' compare--full' : ''} reveal" style="--pos:50%">
+          ${img(c.slug + (c.compare.full ? '-after-full.jpg' : '-after.jpg'), 'after')}
+          ${img(c.slug + (c.compare.full ? '-before-full.jpg' : '-before.jpg'), 'before')}
           <span class="cmp-label cmp-label--l">${esc(c.compare.before)}</span>
           <span class="cmp-label cmp-label--r">${esc(c.compare.after)}</span>
           <span class="cmp-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>`
-      : c.cover === false ? '' : `<div class="case-cover img-slot reveal" data-slot="assets/work/${esc(c.slug)}.jpg · 16:9 landscape">
+      : (c.cover === false || c.spotlight) ? '' : `<div class="case-cover img-slot reveal" data-slot="assets/work/${esc(c.slug)}.jpg · 16:9 landscape">
           <img src="assets/work/${esc(c.slug)}.jpg" alt="${esc(c.name)} project visuals" loading="lazy"${c.slug === 'engel-volkers' ? ' style="object-position: top"' : ''}>
         </div>`;
     const gallery = c.gallery ? `${c.galleryTitle ? `<div class="gallery-head reveal"><h3>${esc(c.galleryTitle)}</h3>${c.galleryNote ? `<p>${esc(c.galleryNote)}</p>` : ''}</div>` : ''}
@@ -360,8 +404,7 @@
       <p class="case-meta"><span><b>${esc(c.role)}</b></span><span>${esc(c.where)}</span>${c.when ? `<span>${esc(c.when)}</span>` : ''}</p>
       <p class="case-hook reveal">${esc(c.hook)}</p>
       ${headline}
-      ${visual}
-      ${gallery}
+      ${c.galleryFirst ? gallery + visual : visual + gallery}
       <div class="case-body">
         <section class="case-block reveal"><h3>Problem</h3><p>${esc(c.problem)}</p></section>
         <section class="case-block reveal"><h3>Strategy</h3><p>${esc(c.strategy)}</p></section>
