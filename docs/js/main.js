@@ -97,7 +97,6 @@
         before: 'Old website', after: 'My redesign',
         caption: 'Website redesign: drag to compare their old homepage with mine'
       },
-      galleryLayout: 'feature', // vertical video on the left, catalogue pages on the right
       gallery: [
         ['total-space-video.mp4', 'Promotional video (54 s)', 'total-space-video.jpg'],
         ['total-space-catalogue-1.jpg', 'Service catalogue 2026: cover'],
