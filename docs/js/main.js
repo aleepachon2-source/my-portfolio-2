@@ -95,10 +95,8 @@
       ],
       compare: {
         before: 'Old website', after: 'My redesign',
-        title: 'Website redesign',
-        note: 'Drag the handle to compare their old homepage with the site I redesigned.'
+        caption: 'Website redesign: drag to compare their old homepage with mine'
       },
-      galleryTitle: 'Brand: promo video and service catalogue',
       galleryLayout: 'feature', // vertical video on the left, catalogue pages on the right
       gallery: [
         ['total-space-video.mp4', 'Promotional video (54 s)', 'total-space-video.jpg'],
@@ -396,7 +394,7 @@
           <span class="cmp-label cmp-label--r">${esc(c.compare.after)}</span>
           <span class="cmp-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
-        </div>`
+        </div>${c.compare.caption ? `<p class="cmp-caption">${esc(c.compare.caption)}</p>` : ''}`
       : (c.cover === false || c.spotlight) ? '' : `<div class="case-cover img-slot reveal" data-slot="assets/work/${esc(c.slug)}.jpg · 16:9 landscape">
           <img src="assets/work/${esc(c.slug)}.jpg" alt="${esc(c.name)} project visuals" loading="lazy"${c.slug === 'engel-volkers' ? ' style="object-position: top"' : ''}>
         </div>`;
